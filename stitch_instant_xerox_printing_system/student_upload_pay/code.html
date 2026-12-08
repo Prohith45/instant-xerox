@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instant Xerox • Central Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F172A',
+        'electric-blue': '#2563EB',
+        'emerald-green': '#16A34A',
+        'bold-red': '#DC2626',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#00174B',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E1E2ED',
+        'on-secondary-container': '#131B2E',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans Mono"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '64px', letterSpacing: '4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '40px', letterSpacing: '3px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 1.4s linear infinite;
+    }
+  </style>
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/common.js" defer></script>
+<script src="/assets/student.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Compact Header -->
+    <header class="w-full bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-md mx-auto px-lg py-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+          </div>
+          <h1 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">
+            Instant Xerox • Central Library
+          </h1>
+        </div>
+        <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs bg-primary-container text-on-primary-container font-label text-label-md px-md py-xs rounded-full shrink-0">
+          <span data-design-text-token="label-md">Zero Login</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Mobile Flow -->
+    <main class="w-full max-w-md mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <p id="student-message" role="status" aria-live="polite"></p>
+<!-- Step 1 Card: Configure Print -->
+      <section id="configure-card" aria-labelledby="step-1-heading" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+        <header class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center" data-design-text-token="mono-sm">1</span>
+            <h2 id="step-1-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Configure Print</h2>
+          </div>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">PDF Only</span>
+        </header>
+
+        <!-- Dashed PDF Drag-and-Drop Upload Box -->
+        <label for="pdf-upload" class="cursor-pointer border-2 border-dashed border-primary bg-surface-container-low rounded-md p-lg flex flex-col items-center justify-center gap-sm text-center hover:bg-primary-container/30 transition-colors duration-state-change">
+          <input id="pdf-upload" type="file" accept="application/pdf" class="sr-only">
+          <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">picture_as_pdf</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs">
+            <span id="selected-filename" class="font-label text-label-lg text-on-surface break-all" data-design-text-token="label-lg">
+              Choose a PDF to print
+            </span>
+            <span class="inline-flex items-center gap-xs bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm px-md py-xs rounded-full tabular-nums" data-design-text-token="mono-sm">
+              <span id="file-info">Page count is checked after upload</span>
+            </span>
+          </div>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Tap to choose or drop a PDF
+          </span>
+        </label>
+
+        <!-- Copies Stepper & Page Range -->
+        <div class="grid grid-cols-2 gap-md items-end">
+          <!-- Copies Stepper -->
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Copies</span>
+            <div class="flex items-center justify-between border border-outline-variant rounded bg-surface-container-lowest p-xs">
+              <button id="copies-dec" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Decrease copies" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              </button>
+              <span id="copies-value" class="font-mono text-mono-lg text-on-surface tabular-nums px-sm" data-design-text-token="mono-lg">1</span>
+              <button id="copies-inc" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Increase copies" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Page Range Input -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Page Range</span>
+            <input id="page-range-input" type="text" placeholder="All or 1-5" class="w-full h-11 bg-surface-container-lowest text-on-surface placeholder:text-outline font-body text-body-md border border-outline-variant rounded px-md py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </label>
+        </div>
+
+        <!-- Segmented Toggle: 1-Sided vs 2-Sided -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Print Sides</span>
+          <div role="group" aria-label="Print sides" class="grid grid-cols-2 gap-xs p-xs bg-surface-container-low border border-outline-variant rounded">
+            <button id="side-1-btn" type="button" aria-pressed="true" class="py-sm px-md rounded bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">1-Sided</span>
+            </button>
+            <button id="side-2-btn" type="button" aria-pressed="false" class="py-sm px-md rounded bg-transparent text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">2-Sided</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Locked Price Summary Bar -->
+        <div class="bg-surface-container-low border border-outline-variant rounded px-lg py-md flex items-center justify-between gap-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Rate Summary</span>
+          <span id="price-summary" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">
+            ₹2/page side • Total calculated on upload
+          </span>
+        </div>
+
+        <!-- Full-Width Primary CTA -->
+        <button id="proceed-pay-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-label-lg px-xl py-md rounded-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Proceed to Pay</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </section>
+
+      <!-- Step 2 Card: Pay via UPI -->
+      <section id="step-2-card" hidden aria-labelledby="step-2-heading" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+        <header class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center" data-design-text-token="mono-sm">2</span>
+            <h2 id="step-2-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pay via UPI</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm" id="payment-job-code">Job code</span>
+        </header>
+
+        <!-- Exact Locked Amount -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex items-center justify-between gap-md">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Exact Locked Amount</span>
+          <span id="upi-locked-amount" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">—</span>
+        </div>
+
+        <!-- Sharp Centered UPI QR Code Box -->
+        <div class="flex flex-col items-center gap-sm">
+          <div class="p-lg bg-surface-container-lowest border-2 border-secondary rounded-md inline-flex items-center justify-center">
+            <img id="payment-qr" width="168" height="168" alt="UPI payment QR code">
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm"><span id="upi-address"></span></span>
+        </div>
+
+        <!-- Primary UPI App Button -->
+        <button id="open-upi-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-label-lg px-xl py-md rounded-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-lg">Open UPI App &amp; Pay</span>
+        </button>
+
+        <!-- Secondary Waiting Badge with Subtle Spinner -->
+        <div role="status" class="w-full bg-warning-container text-on-warning-container rounded-md px-md py-md flex items-center justify-center gap-sm">
+          <span class="material-symbols-outlined text-title-md animate-spin-slow shrink-0" aria-hidden="true">progress_activity</span>
+          <span class="font-label text-label-md text-center" data-design-text-token="label-md">
+            <span id="waiting-message"></span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Step 3 Card: Payment Verified -->
+      <section id="step-3-card" hidden aria-live="polite" aria-labelledby="step-3-heading" data-component-id="card-filled-success" data-component-type="card" data-component-variant="filled" class="bg-success text-on-success rounded-lg p-xl shadow-sm flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <h2 id="step-3-heading" class="font-headline text-title-lg text-on-success" data-design-text-token="title-lg">Payment Verified</h2>
+          </div>
+          <span class="bg-success-container text-on-success-container font-mono text-mono-sm px-md py-xs rounded-full tabular-nums" data-design-text-token="mono-sm">
+            <span id="paid-amount"></span>
+          </span>
+        </header>
+
+        <!-- Huge Bold 4-Digit Release PIN -->
+        <div class="bg-surface-container-lowest text-on-surface rounded-md py-lg px-md flex flex-col items-center justify-center gap-xs text-center">
+          <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">
+            Release PIN
+          </span>
+          <p class="font-mono text-display-xl-mobile text-on-surface tabular-nums" data-design-text-token="display-xl-mobile">
+            <span id="release-pin"></span>
+          </p>
+        </div>
+
+        <p class="font-label text-label-lg text-on-success text-center text-pretty" data-design-text-token="label-lg">
+          Enter this PIN at the Library PC Kiosk to print.
+        </p>
+
+        <div class="pt-sm border-t border-on-success/20 flex items-center justify-between gap-sm">
+          <span class="font-mono text-mono-sm text-on-success tabular-nums" data-design-text-token="mono-sm"><span id="paid-timestamp"></span></span>
+          <span class="font-mono text-mono-sm text-on-success" data-design-text-token="mono-sm">Auto-wipe after print</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+
+</body></html>

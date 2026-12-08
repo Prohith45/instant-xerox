@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instant Xerox Control Panel — Attendant Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F172A',
+        'electric-blue': '#2563EB',
+        'emerald-green': '#16A34A',
+        'bold-red': '#DC2626',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#00174B',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E1E2ED',
+        'on-secondary-container': '#131B2E',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans Mono"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '64px', letterSpacing: '4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '40px', letterSpacing: '3px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/common.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="w-full bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-2xl py-xl flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">print</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Instant Xerox Control Panel
+              </h1>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Central Library Print Counter • Live Queue &amp; Payment Verification
+              </p>
+            </div>
+          </div>
+
+          <!-- Prominent 2-Way Verification Mode Toggle -->
+          <div role="group" aria-label="Verification mode" class="inline-flex items-center p-xs bg-surface-container-low border border-outline-variant rounded-md gap-xs">
+            <button id="mode-auto-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-success text-on-success font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-md">MacroDroid Auto-Verify</span>
+            </button>
+            <button id="mode-manual-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-transparent text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-md">Manual Counter Verify</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2 Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-xl items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl flex items-center justify-between gap-lg h-full">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Today&#39;s Verified Revenue</span>
+              <p class="font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg" id="today-revenue">₹0.00</p>
+            </div>
+            <div class="w-12 h-12 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl flex items-center justify-between gap-lg h-full">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pages Printed</span>
+              <p class="font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg" id="today-pages">0</p>
+            </div>
+            <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Section: Live Queue Table -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-2xl py-2xl">
+      <p id="admin-message" role="status" aria-live="polite"></p><button id="admin-sign-in" class="retry-button" type="button" hidden>Sign in again</button>
+      <section aria-labelledby="upi-settings-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl mb-xl shadow-sm">
+        <h2 id="upi-settings-heading" class="font-headline text-title-lg text-on-surface mb-md">Receiving UPI Settings</h2>
+        <form id="upi-settings-form" class="flex flex-col sm:flex-row sm:items-end gap-md">
+          <label for="upi-vpa" class="flex-1 flex flex-col gap-xs font-label text-label-md text-on-surface">
+            UPI ID
+            <input id="upi-vpa" name="upi_vpa" type="text" required autocomplete="off" spellcheck="false" disabled class="w-full h-11 bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant rounded px-md py-sm focus:ring-2 focus:ring-primary" placeholder="library@bank">
+          </label>
+          <label for="upi-name" class="flex-1 flex flex-col gap-xs font-label text-label-md text-on-surface">
+            Payee Name
+            <input id="upi-name" name="upi_name" type="text" required autocomplete="off" disabled class="w-full h-11 bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant rounded px-md py-sm focus:ring-2 focus:ring-primary" placeholder="Library payee name">
+          </label>
+          <button id="save-upi-btn" type="submit" disabled class="h-11 px-xl rounded bg-primary text-on-primary font-label text-label-lg">Save UPI</button>
+        </form>
+        <p id="upi-settings-message" role="status" aria-live="polite" class="mt-md text-body-md text-on-surface-variant"></p>
+      </section>
+<section aria-labelledby="queue-heading" class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md">
+          <h2 id="queue-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Live Print Queue
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+            <span id="queue-count">Connecting…</span>
+          </span>
+        </div>
+
+        <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-md py-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Job Code</span>
+                  </th>
+                  <th scope="col" class="px-md py-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">File Name</span>
+                  </th>
+                  <th scope="col" class="px-md py-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Settings</span>
+                  </th>
+                  <th scope="col" class="px-md py-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Exact Amount</span>
+                  </th>
+                  <th scope="col" class="px-md py-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Status</span>
+                  </th>
+                  <th scope="col" class="px-md py-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">PIN</span>
+                  </th>
+                  <th scope="col" class="px-md py-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+
+
+
+</body></html>

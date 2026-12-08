@@ -1,0 +1,11 @@
+[hidden] { display: none !important; }
+button:disabled, input:disabled { opacity: .55; cursor: wait; }
+button, input, a { touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+[role="status"]:empty { display: none; }
+.request-error { color: #b91c1c; background: #fff1f2; padding: 12px; border-radius: 8px; }
+.retry-button { background: #0f172a; color: white; padding: 12px 20px; border-radius: 8px; margin-bottom: 12px; }
+img { max-width: 100%; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+}

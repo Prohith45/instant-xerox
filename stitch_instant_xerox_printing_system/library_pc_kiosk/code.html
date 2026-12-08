@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instant Xerox Kiosk — Library PC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F172A',
+        'electric-blue': '#2563EB',
+        'emerald-green': '#16A34A',
+        'bold-red': '#DC2626',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#00174B',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E1E2ED',
+        'on-secondary-container': '#131B2E',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans Mono"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '64px', letterSpacing: '4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '40px', letterSpacing: '3px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/common.js" defer></script>
+<script src="/assets/kiosk.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <!-- Fullscreen 1080p Centered Kiosk Container -->
+  <div class="min-h-screen flex flex-col justify-between p-2xl" data-stitch-vh="min-h-screen===min-h-screen">
+    <main class="flex-1 flex items-center justify-center">
+      <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-stretch">
+
+        <!-- Left Panel: Kiosk Title, Static QR Code, Live Printer Status -->
+        <section aria-labelledby="kiosk-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl shadow-sm flex flex-col justify-between gap-xl">
+          <header class="flex flex-col gap-sm">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">print</span>
+              </div>
+              <h1 id="kiosk-title" class="font-headline text-display-lg text-on-surface" data-design-text-token="display-lg">
+                Instant Xerox Kiosk
+              </h1>
+            </div>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+              Central Library Self-Service Print Terminal
+            </p>
+          </header>
+
+          <!-- Large Static QR Code -->
+          <div class="flex flex-col items-center justify-center gap-lg py-lg bg-surface-container-low border border-outline-variant rounded-md">
+            <div class="p-lg bg-surface-container-lowest border-2 border-secondary rounded-md shadow-sm">
+              <img id="desk-qr" src="/api/kiosk/qr" width="220" height="220" alt="Scan with phone to upload your PDF">
+            </div>
+            <p class="font-label text-label-lg text-on-surface text-center px-lg text-pretty" data-design-text-token="label-lg">
+              Scan with phone to upload PDF (No App Needed)
+            </p>
+          </div>
+
+          <!-- Live Status Indicator -->
+          <div role="status" class="bg-success-container text-on-success-container rounded-md px-lg py-md flex items-center justify-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">
+              Enter PIN to print • Auto-Wipe Enabled
+            </span>
+          </div>
+        </section>
+
+        <!-- Right Panel: 4-Digit PIN Display, Numeric Keypad, PRINT NOW -->
+        <section aria-labelledby="pin-entry-heading" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl shadow-sm flex flex-col justify-between gap-xl">
+          <header class="flex flex-col gap-xs text-center">
+            <h2 id="pin-entry-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Enter 4-Digit Release PIN
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Use the keypad or type the PIN shown on your phone
+            </p>
+          </header>
+
+          <!-- Large 4-Digit PIN Display Boxes -->
+          <div class="grid grid-cols-4 gap-md max-w-sm mx-auto w-full" aria-label="4-digit PIN display" aria-live="polite">
+            <div class="pin-box h-20 rounded-md border-2 border-primary bg-surface-container-low flex items-center justify-center font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg"></div>
+            <div class="pin-box h-20 rounded-md border-2 border-primary bg-surface-container-low flex items-center justify-center font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg"></div>
+            <div class="pin-box h-20 rounded-md border-2 border-primary bg-surface-container-low flex items-center justify-center font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg"></div>
+            <div class="pin-box h-20 rounded-md border-2 border-primary bg-surface-container-low flex items-center justify-center font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg"></div>
+          </div>
+
+          <!-- Big Clickable Numeric Keypad (0-9, Clear, Print) -->
+          <div class="grid grid-cols-3 gap-md max-w-sm mx-auto w-full" role="group" aria-label="Numeric keypad">
+            <button type="button" data-key="1" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">1</button>
+            <button type="button" data-key="2" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">2</button>
+            <button type="button" data-key="3" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">3</button>
+            <button type="button" data-key="4" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">4</button>
+            <button type="button" data-key="5" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">5</button>
+            <button type="button" data-key="6" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">6</button>
+            <button type="button" data-key="7" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">7</button>
+            <button type="button" data-key="8" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">8</button>
+            <button type="button" data-key="9" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">9</button>
+            <button id="keypad-clear" type="button" class="h-16 rounded-md bg-error-container text-on-error-container font-label text-label-lg hover:bg-error hover:text-on-error active:scale-[0.98] transition-colors duration-state-change">Clear</button>
+            <button type="button" data-key="0" class="keypad-num h-16 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface hover:bg-surface-container active:scale-[0.98] transition-colors duration-state-change">0</button>
+            <button id="keypad-print" type="button" class="h-16 rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-on-surface-variant active:scale-[0.98] transition-colors duration-state-change">Print</button>
+          </div>
+
+          <!-- Prominent Blue PRINT NOW Button -->
+          <button id="print-now-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-title-lg px-xl py-lg rounded-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">print</span>
+            <span data-design-text-token="title-lg">PRINT NOW</span>
+          </button>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Subtle Footer with Interactive Overlay Preview Controls -->
+    <footer class="w-full max-w-5xl mx-auto pt-lg flex flex-wrap items-center justify-between gap-md text-on-surface-variant">
+      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Terminal ID: LIB-KIOSK-01 • F11 Fullscreen Mode</span>
+
+    </footer>
+  </div>
+
+  <!-- Success Overlay -->
+  <div id="overlay-success" role="dialog" aria-modal="true" aria-labelledby="success-overlay-title" class="hidden fixed inset-0 z-50 bg-secondary/80 flex items-center justify-center p-xl">
+    <div class="bg-surface-container-lowest border-2 border-success rounded-lg p-2xl max-w-lg w-full text-center shadow-lg flex flex-col items-center gap-lg">
+      <div class="w-20 h-20 rounded-full bg-success text-on-success flex items-center justify-center">
+        <span class="material-symbols-outlined text-display-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      </div>
+      <h2 id="success-overlay-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+        Print submitted. File Deleted Automatically. Thank You!
+      </h2>
+      <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+        Your print was sent to the printer and the uploaded PDF was deleted.
+      </p>
+      <button id="close-success-btn" type="button" class="bg-primary text-on-primary font-label text-label-lg px-2xl py-md rounded-md hover:bg-on-primary-container transition-colors duration-state-change">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Error Overlay -->
+  <div id="overlay-error" role="alertdialog" aria-modal="true" aria-labelledby="error-overlay-title" class="hidden fixed inset-0 z-50 bg-secondary/80 flex items-center justify-center p-xl">
+    <div class="bg-surface-container-lowest border-2 border-error rounded-lg p-2xl max-w-lg w-full text-center shadow-lg flex flex-col items-center gap-lg">
+      <div class="w-20 h-20 rounded-full bg-error text-on-error flex items-center justify-center">
+        <span class="material-symbols-outlined text-display-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+      </div>
+      <h2 id="error-overlay-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+        Invalid or Already Used PIN
+      </h2>
+      <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+        Check the 4-digit Release PIN on your phone or ask the library attendant.
+      </p>
+      <button id="close-error-btn" type="button" class="bg-error text-on-error font-label text-label-lg px-2xl py-md rounded-md hover:bg-on-error-container transition-colors duration-state-change">
+        Try Again
+      </button>
+    </div>
+  </div>
+
+
+
+
+</body></html>
