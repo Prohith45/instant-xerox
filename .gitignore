@@ -11,3 +11,4 @@ tmp_prints/
 *.log
 .DS_Store
 Thumbs.db
+.pitch_build/

@@ -5,6 +5,7 @@ A zero-login library printing kiosk built with Python and FastAPI. Students uplo
 ## Features
 
 - Server-side PDF page counting, page ranges, copies, and duplex settings.
+- QR payment by downloading the generated PNG or scanning it with another phone.
 - Unique paise offsets for pending jobs so payment notifications match the exact upload.
 - MacroDroid payment verification or manual attendant approval, with permanent UTR reuse protection.
 - Live receiving UPI configuration and an authenticated admin dashboard.
@@ -22,7 +23,7 @@ A zero-login library printing kiosk built with Python and FastAPI. Students uplo
 | `stitch_instant_xerox_printing_system/` | Student, kiosk, and admin screens with vanilla JavaScript |
 | cloudflared | Public HTTPS tunnel to the library PC |
 
-Flow: PDF upload → locked UPI amount and QR → verified payment → release PIN → OS spool submission → delete uploaded PDF and mark PRINTED.
+Flow: PDF upload → locked UPI amount and QR → download or scan QR → verified payment → release PIN → OS spool submission → delete uploaded PDF and mark PRINTED.
 
 SQLite amount/PIN allocation and release use write transactions. PRINTED means the spooler accepted the job; physical printer completion is not tracked. Spool submission and SQLite cannot be one atomic operation. MacroDroid trusts authenticated receiving-phone alerts rather than querying the bank. The UI retains its original Tailwind CDN and Google Fonts dependencies.
 
@@ -48,6 +49,18 @@ PRINT_DRY_RUN=1 .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 800
 ```
 
 Open `/` for student upload, `/kiosk` for PIN release, `/admin` for the attendant dashboard, and `/docs` for interactive API documentation. Dry-run release still deletes the uploaded PDF and marks the job PRINTED; it never sends a real printer job.
+
+## Student QR payment flow
+
+After upload, the payment card shows the job code, the exact locked payable amount (for example, ₹2.00 or ₹2.01), and the generated payment QR.
+
+1. Tap **Download QR Image** to save `instant-xerox-pay.png`, or scan the displayed QR using another phone.
+2. Open **PhonePe, GPay, or BHIM**, choose **Scan QR**, then **Upload from Gallery**, and select the downloaded QR. The downloaded file's location depends on the browser and device; app labels may vary.
+3. Pay the **exact amount** shown on the payment card, including any paise offset. Keep the student page open while the attendant verifies the payment in `/admin` or MacroDroid forwards the receiving-phone credit alert.
+
+The page polls `GET /api/status/{job_id}` every two seconds and automatically reveals the four-digit release PIN and paid timestamp when the job becomes PAID. Downloading the QR or completing a payment in the UPI app alone does not unlock the job; backend verification must succeed.
+
+The download button and displayed QR both use `GET /api/qr/{job_id}`. The student screen no longer launches a browser `upi://pay` deep link. The backend still returns `upi_uri` in the upload response for API compatibility and QR generation.
 
 ## Configuration
 

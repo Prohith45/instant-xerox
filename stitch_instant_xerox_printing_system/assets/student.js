@@ -31,7 +31,6 @@
     event.preventDefault();
     if (!job && !proceed.disabled) selectFile(event.dataTransfer.files[0]);
   });
-  $("open-upi-btn").onclick = () => { if (job) window.location.href = job.upi_uri; };
   async function poll() {
     try {
       const status = await api(`/api/status/${job.job_id}`);
@@ -75,7 +74,9 @@
       $("payment-job-code").textContent = `Job #${job.job_code}`;
       $("upi-address").textContent = `UPI ID: ${new URL(job.upi_uri).searchParams.get("pa")}`;
       $("waiting-message").textContent = `Job #${job.job_code} — ${job.verification_mode === "MANUAL" ? "Ask the attendant to verify your payment" : "Waiting for Payment Verification…"}`;
-      $("payment-qr").src = `/api/qr/${job.job_id}`;
+      const qrUrl = `/api/qr/${job.job_id}`;
+      $("payment-qr").src = qrUrl;
+      $("download-qr-btn").href = qrUrl;
       pay.hidden = false;
       proceed.textContent = "Payment request created";
       pay.scrollIntoView({behavior: "smooth", block: "center"});

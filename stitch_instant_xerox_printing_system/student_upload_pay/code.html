@@ -247,17 +247,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Sharp Centered UPI QR Code Box -->
         <div class="flex flex-col items-center gap-sm">
-          <div class="p-lg bg-surface-container-lowest border-2 border-secondary rounded-md inline-flex items-center justify-center">
-            <img id="payment-qr" width="168" height="168" alt="UPI payment QR code">
+          <div class="payment-qr-frame p-lg bg-surface-container-lowest border-2 border-secondary rounded-md inline-flex items-center justify-center">
+            <img id="payment-qr" width="240" height="240" alt="UPI payment QR code">
           </div>
+          <a id="download-qr-btn" href="#" download="instant-xerox-pay.png" aria-describedby="payment-instructions" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-label-lg px-xl py-md rounded-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Download QR Image</span>
+          </a>
           <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm"><span id="upi-address"></span></span>
         </div>
 
-        <!-- Primary UPI App Button -->
-        <button id="open-upi-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-label-lg px-xl py-md rounded-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
-          <span data-design-text-token="label-lg">Open UPI App &amp; Pay</span>
-        </button>
+        <ol id="payment-instructions" class="payment-instructions">
+          <li>Tap <strong>Download QR Image</strong> (or scan this QR using another phone).</li>
+          <li>Open <strong>PhonePe, GPay, or BHIM</strong> → tap <strong>Scan QR</strong> → <strong>Upload from Gallery</strong> and select the downloaded QR.</li>
+          <li>Pay the <strong>exact amount</strong> shown above. Your 4-digit release PIN will appear here automatically right after counter verification.</li>
+        </ol>
 
         <!-- Secondary Waiting Badge with Subtle Spinner -->
         <div role="status" class="w-full bg-warning-container text-on-warning-container rounded-md px-md py-md flex items-center justify-center gap-sm">
