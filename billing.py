@@ -1,12 +1,51 @@
 """Authoritative PDF page counts, page selection, and integer-paise pricing."""
 
 from decimal import Decimal
+from io import BytesIO
 from pathlib import Path
 import re
 import sqlite3
 
-from fastapi import HTTPException
+from fastapi import HTTPException, UploadFile
 import fitz
+from PIL import Image, ImageOps, UnidentifiedImageError
+
+
+def merge_uploaded_files(uploads: list[UploadFile], destination: Path) -> list[str]:
+    """Validate every source and save one ordered PDF; images get A4 pages."""
+    formats = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP"}
+    filenames = []
+    with fitz.open() as merged:
+        for upload in uploads:
+            filename = (upload.filename or "document.pdf").replace("\\", "/").rsplit("/", 1)[-1]
+            suffix = Path(filename).suffix.lower()
+            if suffix not in {".pdf", *formats}:
+                raise HTTPException(400, f"Unsupported file type: {filename}. Use PDF, JPG, PNG, or WebP.")
+            try:
+                if suffix == ".pdf":
+                    with fitz.open(stream=upload.file.read(), filetype="pdf") as source:
+                        if not source.is_pdf or source.needs_pass or source.page_count < 1:
+                            raise HTTPException(400, f"Upload a readable, unencrypted PDF: {filename}.")
+                        merged.insert_pdf(source)
+                else:
+                    with Image.open(upload.file) as source:
+                        if source.format != formats[suffix]:
+                            raise HTTPException(400, f"Image content does not match its file type: {filename}.")
+                        source.load()  # Decode fully before accepting the image.
+                        image = ImageOps.exif_transpose(source).convert("RGBA")
+                        background = Image.new("RGB", image.size, "white")
+                        background.paste(image, mask=image.getchannel("A"))
+                        encoded = BytesIO()
+                        background.save(encoded, format="PNG")
+                        page = merged.new_page(width=595.276, height=841.89)
+                        area = fitz.Rect(36, 36, page.rect.width - 36, page.rect.height - 36)
+                        page.insert_image(area, stream=encoded.getvalue(), keep_proportion=True)
+            except (fitz.FileDataError, RuntimeError, ValueError, OSError,
+                    UnidentifiedImageError, Image.DecompressionBombError) as error:
+                raise HTTPException(400, f"Invalid or unreadable file: {filename}.") from error
+            filenames.append(filename)
+        merged.save(destination, garbage=4, deflate=True)
+    return filenames
 
 
 def count_pdf_pages(path: Path) -> int:

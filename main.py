@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import re
 import secrets
-import shutil
 import sqlite3
 from typing import Literal
 from urllib.parse import quote, urlencode
@@ -21,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import qrcode
 
-from billing import allocate_amount, count_pdf_pages, parse_page_range
+from billing import allocate_amount, count_pdf_pages, merge_uploaded_files, parse_page_range
 from database import connect, init_db
 from printer import execute_silent_print
 
@@ -133,16 +132,20 @@ async def page_range_form(request: Request, page_range: str = Form("all")) -> st
 
 @app.post("/api/upload")
 def upload(
-    file: UploadFile = File(...),
+    file: UploadFile | None = File(None),
+    files: list[UploadFile] | None = File(None),
     copies: int = Form(1, ge=1),
     page_range: str = Depends(page_range_form),
     duplex: bool = Form(False),
 ):
     job_id = str(uuid4())
     path = PRINT_DIR / f"{job_id}.pdf"
+    uploads = ([file] if file is not None else []) + (files or [])
+    if not uploads:
+        raise HTTPException(422, "Provide at least one PDF or image in file or files.")
     try:
-        with path.open("wb") as destination:
-            shutil.copyfileobj(file.file, destination)
+        filenames = merge_uploaded_files(uploads, path)
+        merged_filename = filenames[0] if len(filenames) == 1 and Path(filenames[0]).suffix.lower() == ".pdf" else "combined-print.pdf"
         total_pages = count_pdf_pages(path)
         selected_pages = parse_page_range(page_range, total_pages)
         with connect() as connection:
@@ -159,17 +162,21 @@ def upload(
                     page_range, copies, duplex, amount, status
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'WAITING_PAYMENT')
             """, (
-                job_id, job_code, file.filename or "document.pdf", str(path),
+                job_id, job_code, merged_filename, str(path),
                 total_pages, selected_pages, page_range.strip(), copies, duplex, amount,
             ))
     except Exception:
         path.unlink(missing_ok=True)
         raise
     finally:
-        file.file.close()
+        for upload in uploads:
+            upload.file.close()
     return {
         "job_id": job_id,
         "job_code": job_code,
+        "file_count": len(filenames),
+        "merged_filename": merged_filename,
+        "original_filenames": filenames,
         "selected_pages": selected_pages,
         "amount": amount,
         "verification_mode": mode,

@@ -156,27 +156,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center" data-design-text-token="mono-sm">1</span>
             <h2 id="step-1-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Configure Print</h2>
           </div>
-          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">PDF Only</span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">PDF + Images</span>
         </header>
 
         <!-- Dashed PDF Drag-and-Drop Upload Box -->
         <label for="pdf-upload" class="cursor-pointer border-2 border-dashed border-primary bg-surface-container-low rounded-md p-lg flex flex-col items-center justify-center gap-sm text-center hover:bg-primary-container/30 transition-colors duration-state-change">
-          <input id="pdf-upload" type="file" accept="application/pdf" class="sr-only">
+          <input id="pdf-upload" type="file" multiple accept=".pdf,image/png,image/jpeg,image/webp" class="sr-only">
           <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">picture_as_pdf</span>
           </div>
           <div class="flex flex-col items-center gap-xs">
             <span id="selected-filename" class="font-label text-label-lg text-on-surface break-all" data-design-text-token="label-lg">
-              Choose a PDF to print
+              Add PDFs or images to print
             </span>
             <span class="inline-flex items-center gap-xs bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm px-md py-xs rounded-full tabular-nums" data-design-text-token="mono-sm">
               <span id="file-info">Page count is checked after upload</span>
             </span>
           </div>
           <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-            Tap to choose or drop a PDF
+            Tap to add files or drop PDFs, JPG, PNG, or WebP images
           </span>
         </label>
+
+        <section id="selected-files-section" hidden aria-labelledby="selected-files-heading">
+          <h3 id="selected-files-heading" class="font-label text-label-lg text-on-surface">Selected Files</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Files print in this order. Page ranges apply to the combined document.</p>
+          <ul id="selected-files-list" class="selected-files-list"></ul>
+        </section>
 
         <!-- Copies Stepper & Page Range -->
         <div class="grid grid-cols-2 gap-md items-end">
@@ -223,8 +229,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Full-Width Primary CTA -->
-        <button id="proceed-pay-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-label-lg px-xl py-md rounded-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Proceed to Pay</span>
+        <div class="responsibility-warning">
+          <p id="responsibility-disclaimer"><strong>IMPORTANT DISCLAIMER:</strong> Please click <strong>Preview</strong> on every file before proceeding. You are 100% responsible for the files, page range, copies, and payment amount you submit. Wrong uploads or wrong payments will not be refunded automatically.</p>
+          <label class="responsibility-accept" for="accept-responsibility">
+            <input id="accept-responsibility" type="checkbox" required aria-describedby="responsibility-disclaimer">
+            <span>I have previewed my files and accept responsibility.</span>
+          </label>
+        </div>
+        <button id="proceed-pay-btn" disabled data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-label-lg px-xl py-md rounded-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Upload &amp; Generate QR</span>
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
         </button>
       </section>

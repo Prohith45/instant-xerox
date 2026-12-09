@@ -10,6 +10,17 @@ img { max-width: 100%; object-fit: contain; }
 #payment-qr { display: block; width: 100%; height: auto; }
 .payment-instructions { list-style: decimal outside; margin: 0; padding-left: 1.4rem; color: #475569; font-size: 1rem; line-height: 1.5; }
 .payment-instructions li + li { margin-top: 12px; }
+.selected-files-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.selected-file { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+.selected-file-details { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.selected-file-details span { font-size: 13px; color: #475569; }
+.selected-file-actions { display: flex; gap: 8px; }
+.selected-file-actions button { min-height: 44px; padding: 8px 12px; border-radius: 8px; background: #dbe1ff; color: #00174b; font-weight: 600; }
+.selected-file-actions .remove-file { min-width: 44px; background: #fee2e2; color: #991b1b; font-size: 22px; }
+.responsibility-warning { padding: 16px; border: 2px solid #d97706; border-radius: 12px; background: #fffbeb; color: #78350f; font-size: 14px; line-height: 1.5; }
+.responsibility-accept { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 8px 0; font-weight: 600; cursor: pointer; }
+.responsibility-accept input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; }
+label[for="pdf-upload"]:focus-within { outline: 3px solid #2563eb; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }

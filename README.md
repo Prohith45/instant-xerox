@@ -1,10 +1,12 @@
 # Instant Xerox
 
-A zero-login library printing kiosk built with Python and FastAPI. Students upload a PDF, pay the exact server-calculated UPI amount, and receive a four-digit PIN to release their print at the library PC. Supports Windows and Linux without a paid payment gateway.
+A zero-login library printing kiosk built with Python and FastAPI. In V2, students queue and preview PDFs/images, upload them as one combined print job, pay the exact server-calculated UPI amount, and receive a four-digit PIN to release their print at the library PC. Supports Windows and Linux without a paid payment gateway.
 
 ## Features
 
 - Server-side PDF page counting, page ranges, copies, and duplex settings.
+- Ordered multi-file PDF, JPG/JPEG, PNG, and WebP uploads, merged into one PDF with one bill and QR. Images fit A4 portrait pages with margins and preserved aspect ratio.
+- Local browser previews and per-file removal before upload, with a required responsibility acknowledgement before generating a payment QR.
 - QR payment by downloading the generated PNG or scanning it with another phone.
 - Unique paise offsets for pending jobs so payment notifications match the exact upload.
 - MacroDroid payment verification or manual attendant approval, with permanent UTR reuse protection.
@@ -52,6 +54,10 @@ Open `/` for student upload, `/kiosk` for PIN release, `/admin` for the attendan
 
 ## Student QR payment flow
 
+Select multiple files or add more to the **Selected Files** queue. Use **Preview** to open each original local PDF/image in a new tab; use **×** to remove a file. Previews use local object URLs and do not upload the files. Files merge in queue order, and page ranges refer to the combined document. The server validates file contents and counts the final PDF pages before billing.
+
+Review every file and the print settings, then check **I have previewed my files and accept responsibility.** The **Upload & Generate QR** button stays disabled until at least one supported, non-empty file is queued and the checkbox is checked. Changing files or settings clears the acknowledgement. The warning explains that students are responsible for their submitted files, range, copies, and payment, and incorrect uploads/payments are not refunded automatically.
+
 After upload, the payment card shows the job code, the exact locked payable amount (for example, ₹2.00 or ₹2.01), and the generated payment QR.
 
 1. Tap **Download QR Image** to save `instant-xerox-pay.png`, or scan the displayed QR using another phone.
@@ -61,6 +67,8 @@ After upload, the payment card shows the job code, the exact locked payable amou
 The page polls `GET /api/status/{job_id}` every two seconds and automatically reveals the four-digit release PIN and paid timestamp when the job becomes PAID. Downloading the QR or completing a payment in the UPI app alone does not unlock the job; backend verification must succeed.
 
 The download button and displayed QR both use `GET /api/qr/{job_id}`. The student screen no longer launches a browser `upi://pay` deep link. The backend still returns `upi_uri` in the upload response for API compatibility and QR generation.
+
+API clients can send repeated multipart `files` fields to `POST /api/upload`; the legacy single `file` field remains supported. If both are sent, the legacy file comes first, followed by the `files` sequence. Responses also include `file_count`, `merged_filename`, and `original_filenames`. Pillow is already included in `requirements.txt`.
 
 ## Configuration
 
@@ -84,4 +92,4 @@ Local databases, uploaded documents, virtual environments, `.env`, and logs are 
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The 29 tests use generated PDFs, disposable storage, dry-run printing, and mocked OS commands. They cover billing, concurrent allocation and release, payment authentication, UTR reuse, live UPI settings, QR codes, UI routes, print failure rollback, and file cleanup.
+The 32 tests include all 29 V1 cases plus V2 coverage for ordered PDF merging, mixed PDF/image A4 conversion and billing, and invalid batch rejection. They use generated files, disposable storage, dry-run printing, and mocked OS commands.

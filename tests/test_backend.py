@@ -452,5 +452,90 @@ class BackendTest(unittest.TestCase):
         self.assertEqual((code, result["job_code"]), (200, active["job_code"]))
 
 
+    def upload_many(self, items, **fields):
+        """V2 repeated-file form helper; legacy upload helper stays unchanged."""
+        boundary = uuid4().hex
+        body = bytearray()
+        for name, value in fields.items():
+            body.extend((f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"'
+                         f'\r\n\r\n{value}\r\n').encode())
+        for filename, content, content_type in items:
+            body.extend((f'--{boundary}\r\nContent-Disposition: form-data; name="files"; '
+                         f'filename="{filename}"\r\nContent-Type: {content_type}\r\n\r\n').encode())
+            body.extend(content)
+            body.extend(b"\r\n")
+        body.extend(f"--{boundary}--\r\n".encode())
+        code, payload, _ = self.request("/api/upload", bytes(body),
+                                       {"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        return code, json.loads(payload)
+
+    @staticmethod
+    def labeled_pdf(labels):
+        with fitz.open() as document:
+            for label in labels:
+                document.new_page().insert_text((72, 72), label)
+            return document.tobytes()
+
+    def test_v2_multiple_pdfs_merge_in_order_and_bill_once(self):
+        items = [("first.pdf", self.labeled_pdf(["A1", "A2"]), "application/pdf"),
+                 ("second.pdf", self.labeled_pdf(["B1", "B2", "B3"]), "application/pdf")]
+        code, result = self.upload_many(items, copies=2)
+        self.assertEqual(code, 200)
+        self.assertEqual((result["file_count"], result["selected_pages"], result["amount"]), (2, 5, 20.0))
+        self.assertEqual(result["original_filenames"], ["first.pdf", "second.pdf"])
+        self.assertEqual(result["merged_filename"], "combined-print.pdf")
+        with database.connect() as connection:
+            job = connection.execute("SELECT * FROM jobs WHERE id = ?", (result["job_id"],)).fetchone()
+            self.assertEqual((job["total_pages"], job["copies"]), (5, 2))
+            self.assertEqual(connection.execute("SELECT COUNT(*) FROM jobs").fetchone()[0], 1)
+        with fitz.open(job["file_path"]) as document:
+            self.assertEqual([page.get_text().strip() for page in document], ["A1", "A2", "B1", "B2", "B3"])
+        self.assertEqual(self.request("/api/qr/" + result["job_id"])[0], 200)
+        code, second = self.upload_many(items, copies=2)
+        self.assertEqual((code, second["amount"]), (200, 20.01))
+
+    def test_v2_mixed_pdf_and_images_use_a4_and_combined_ranges(self):
+        items = [("notes.pdf", self.labeled_pdf(["Page 1", "Page 2"]), "application/pdf")]
+        for name, size, format_name, mime in (("wide.png", (800, 200), "PNG", "image/png"),
+                                             ("portrait.jpg", (200, 700), "JPEG", "image/jpeg"),
+                                             ("photo.webp", (400, 300), "WEBP", "image/webp")):
+            content = BytesIO()
+            with Image.new("RGB", size, "blue") as image:
+                image.save(content, format=format_name)
+            items.append((name, content.getvalue(), mime))
+        code, result = self.upload_many(items, copies=2, page_range="2-5", duplex="true")
+        self.assertEqual(code, 200)
+        self.assertEqual((result["file_count"], result["selected_pages"], result["amount"]), (4, 4, 16.0))
+        with database.connect() as connection:
+            job = connection.execute("SELECT * FROM jobs WHERE id = ?", (result["job_id"],)).fetchone()
+        self.assertEqual(job["total_pages"], 5)
+        with fitz.open(job["file_path"]) as document:
+            self.assertEqual(document.page_count, 5)
+            for page, ratio in zip(list(document)[2:], (4.0, 200 / 700, 400 / 300)):
+                self.assertAlmostEqual(page.rect.width, 595.276, places=2)
+                self.assertAlmostEqual(page.rect.height, 841.89, places=2)
+                images = page.get_images()
+                self.assertEqual(len(images), 1)
+                rect = page.get_image_rects(images[0][0])[0]
+                self.assertGreaterEqual(rect.x0, 35.9)
+                self.assertGreaterEqual(rect.y0, 35.9)
+                self.assertLessEqual(rect.x1, page.rect.width - 35.9)
+                self.assertLessEqual(rect.y1, page.rect.height - 35.9)
+                self.assertAlmostEqual(rect.width / rect.height, ratio, places=3)
+
+    def test_v2_invalid_batch_is_rejected_without_orphans(self):
+        before = set(main.PRINT_DIR.iterdir())
+        valid = ("good.pdf", self.labeled_pdf(["Valid"]), "application/pdf")
+        for bad in (("unsupported.txt", b"text", "text/plain"),
+                    ("broken.png", b"corrupt image", "image/png"),
+                    ("broken.jpg", b"corrupt image", "image/jpeg"),
+                    ("broken.pdf", b"not a PDF", "application/pdf")):
+            with self.subTest(filename=bad[0]):
+                self.assertEqual(self.upload_many([valid, bad])[0], 400)
+        self.assertEqual(set(main.PRINT_DIR.iterdir()), before)
+        with database.connect() as connection:
+            self.assertEqual(connection.execute("SELECT COUNT(*) FROM jobs").fetchone()[0], 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
