@@ -1,48 +1,91 @@
-# Instant Xerox
+<h1 align="center">Instant Xerox</h1>
+<p align="center"><strong>Zero-login campus printing on the library PC you already have.</strong></p>
 
-A zero-login library printing kiosk built with Python and FastAPI. In V2, students queue and preview PDFs/images, upload them as one combined print job, pay the exact server-calculated UPI amount, and receive a four-digit PIN to release their print at the library PC. Supports Windows and Linux without a paid payment gateway.
+<p align="center">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-API-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white">
+  <img alt="SQLite WAL" src="https://img.shields.io/badge/SQLite-WAL-145A83?style=flat-square&amp;logo=sqlite&amp;logoColor=white">
+  <img alt="PyMuPDF" src="https://img.shields.io/badge/PyMuPDF-PDF%20engine-4F46E5?style=flat-square">
+  <img alt="Razorpay integration proposed" src="https://img.shields.io/badge/Razorpay-proposed-2563EB?style=flat-square">
+  <img alt="32 tests passed" src="https://img.shields.io/badge/tests-32%20passed-15803D?style=flat-square">
+  <img alt="License unspecified" src="https://img.shields.io/badge/license-unspecified-64748B?style=flat-square">
+</p>
 
-## Features
+<p align="center">
+  <a href="docs/media/instant-xerox-demo.mp4"><img src="docs/media/instant-xerox-demo.gif" width="920" alt="Instant Xerox demo showing file preview, the proposed Razorpay flow, PIN release, file deletion and replay protection"></a>
+</p>
 
-- Server-side PDF page counting, page ranges, copies, and duplex settings.
-- Ordered multi-file PDF, JPG/JPEG, PNG, and WebP uploads, merged into one PDF with one bill and QR. Images fit A4 portrait pages with margins and preserved aspect ratio.
-- Local browser previews and per-file removal before upload, with a required responsibility acknowledgement before generating a payment QR.
-- QR payment by downloading the generated PNG or scanning it with another phone.
-- Unique paise offsets for pending jobs so payment notifications match the exact upload.
-- MacroDroid payment verification or manual attendant approval, with permanent UTR reuse protection.
-- Live receiving UPI configuration and an authenticated admin dashboard.
-- PIN release, replay protection, silent OS printing, and immediate uploaded-file deletion after spool acceptance.
-- Expiration and cleanup of unpaid jobs older than 15 minutes.
+<p align="center"><a href="docs/media/instant-xerox-demo.mp4">Watch the 25-second demo with sound</a> · <a href="START_GUIDE.md">Deployment guide</a></p>
 
-## Architecture
+## How it works
 
-| Component | Responsibility |
+Scan the desk QR, queue your PDFs and images, and preview each original in the browser. Review the page range and copies, accept the responsibility notice, and upload. FastAPI merges the files and calculates the bill from the resulting PDF at a base rate of **₹2 per selected page side per copy**. Once payment is verified, the student screen reveals a **four-digit PIN**. Enter it at `/kiosk` to release the print job.
+
+## Architecture flow
+
+Solid arrows show the current print pipeline. The dotted payment path is the proposed Razorpay integration.
+
+```mermaid
+flowchart LR
+    Phone["Student phone<br/>Scan · preview · upload"] --> Tunnel["Cloudflare Tunnel<br/>HTTPS"]
+    Tunnel --> API["FastAPI + PyMuPDF<br/>Merge and price"]
+    API --> DB["SQLite WAL<br/>Job and payment state"]
+    API -.->|Create and link a fixed QR| Gateway["Razorpay<br/>Proposed"]
+    Phone -.->|Pay the job QR| Gateway
+    Gateway -.->|Signed HTTPS webhook| Verify["Verify capture<br/>Match job and amount"]
+    Verify -.->|Unlock once| DB
+    DB --> PIN["4-digit release PIN"]
+    PIN --> Kiosk["/kiosk"]
+    Kiosk --> Spool["OS spooler<br/>CUPS or SumatraPDF"]
+    Spool --> Wipe["Delete uploaded PDF"]
+```
+
+### Razorpay unattended payment design
+
+1. Create a single-use, fixed-amount Razorpay QR and store its provider ID against the print job.
+2. After the student pays, verify the signature on the raw HTTPS webhook body. Reconcile QR credits via `qr_code.credited` and linked payment captures via `payment.captured`.
+3. Match the captured payment and INR amount to the waiting job. Process it once, mark the job paid, and let the student page reveal the existing release PIN on its next poll.
+
+[Razorpay QR API](https://razorpay.com/docs/api/qr-codes/create) · [QR events](https://razorpay.com/docs/webhooks/qr-codes) · [Payment events](https://razorpay.com/docs/webhooks/payments) · [Signature validation](https://razorpay.com/docs/webhooks/validate-test)
+
+## Key features
+
+| Feature | What you get |
 | --- | --- |
-| `main.py` | FastAPI routes, payment verification, kiosk release, and cleanup |
-| `database.py` | SQLite WAL storage for jobs, used UTRs, and settings |
-| `billing.py` | PyMuPDF page validation and authoritative pricing |
-| `printer.py` | Linux CUPS / Windows SumatraPDF spool submission and dry-run support |
-| `stitch_instant_xerox_printing_system/` | Student, kiosk, and admin screens with vanilla JavaScript |
-| cloudflared | Public HTTPS tunnel to the library PC |
+| **Zero student logins** | The desk QR opens the student app directly in a browser. |
+| **Multi-file PDF and image merging** | PDFs, JPEGs, PNGs, and WebP images become one ordered print job with one server-calculated bill. |
+| **Pre-payment preview** | Preview files locally, remove any item, and confirm your print settings and responsibility before uploading. |
+| **Razorpay webhook verification** | Proposed fixed-amount QR and signed capture flow for unattended payment. |
+| **Four-digit PIN release** | A verified job waits for its code at the library kiosk. |
+| **HTTP 409 replay protection** | Releasing the same printed job again is blocked. |
+| **Automatic document cleanup** | The uploaded PDF is deleted after spool acceptance. Unpaid files become eligible for cleanup after 15 minutes. Job metadata stays in SQLite. |
+| **Windows and Linux printing** | Silent submission through SumatraPDF on Windows or CUPS on Linux. |
 
-Flow: PDF upload → locked UPI amount and QR → download or scan QR → verified payment → release PIN → OS spool submission → delete uploaded PDF and mark PRINTED.
+## Tech stack and project structure
 
-SQLite amount/PIN allocation and release use write transactions. PRINTED means the spooler accepted the job; physical printer completion is not tracked. Spool submission and SQLite cannot be one atomic operation. MacroDroid trusts authenticated receiving-phone alerts rather than querying the bank. The UI retains its original Tailwind CDN and Google Fonts dependencies.
+| Path | Role |
+| --- | --- |
+| [main.py](main.py) | FastAPI routes for upload, QR, verification, PIN release, and cleanup |
+| [billing.py](billing.py) | PyMuPDF and Pillow validation, image conversion, merging, and pricing |
+| [database.py](database.py) | SQLite WAL job state, payment references, and configuration |
+| [printer.py](printer.py) | Native spooler commands and dry-run support |
+| [stitch_instant_xerox_printing_system/](stitch_instant_xerox_printing_system/) | Student, kiosk, and admin interfaces in HTML, CSS, and vanilla JavaScript |
+| [tests/](tests/) | Python unittest coverage for the backend and spoolers |
 
-## Get started
+## Quick start
 
-See the [complete startup guide](START_GUIDE.md) for Ubuntu setup, Windows deployment, payment configuration, MacroDroid templates, and the API reference.
+### Windows 10/11
 
-On Windows, open PowerShell in the repo folder:
+With Python 3.11+ and WinGet installed, run these commands in PowerShell from the repo root.
 
 ```powershell
 .\setup_windows.ps1
 .\start_windows.ps1
 ```
 
-Run [setup_windows.ps1](setup_windows.ps1) once to install dependencies and verify the installation. Run [start_windows.ps1](start_windows.ps1) each morning to open the tunnel and start the server. Python 3.11+ and WinGet are required; setup prints instructions if a prerequisite is missing.
+Run [setup](setup_windows.ps1) once. [Start](start_windows.ps1) launches Uvicorn with a Cloudflare Tunnel and prints the kiosk URL. Set your deployment credentials before starting a public tunnel. See the [deployment guide](START_GUIDE.md).
 
-For local development with simulated printing:
+### Linux and macOS development
 
 ```sh
 python3 -m venv .venv
@@ -50,46 +93,25 @@ python3 -m venv .venv
 PRINT_DRY_RUN=1 .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-Open `/` for student upload, `/kiosk` for PIN release, `/admin` for the attendant dashboard, and `/docs` for interactive API documentation. Dry-run release still deletes the uploaded PDF and marks the job PRINTED; it never sends a real printer job.
+Open [student upload](http://127.0.0.1:8000/), [kiosk](http://127.0.0.1:8000/kiosk), or [API docs](http://127.0.0.1:8000/docs). Dry-run releases simulate printing and still delete the submitted PDF. For real Linux printing, configure CUPS using the [deployment guide](START_GUIDE.md).
 
-## Student QR payment flow
+## Environment variables
 
-Select multiple files or add more to the **Selected Files** queue. Use **Preview** to open each original local PDF/image in a new tab; use **×** to remove a file. Previews use local object URLs and do not upload the files. Files merge in queue order, and page ranges refer to the combined document. The server validates file contents and counts the final PDF pages before billing.
+| Variable | Use | Status |
+| --- | --- | --- |
+| `PUBLIC_BASE_URL` | Public HTTPS address encoded in the desk QR | Available |
+| `ADMIN_PASS` | Password for protected admin requests | Available |
+| `WEBHOOK_SECRET` | Shared secret for the current notification callback | Available |
+| `UPI_VPA`, `UPI_NAME` | Initial receiving ID and payee name | Available |
+| `PRINT_DRY_RUN` | Set to `1` for simulated printing | Available |
+| `RAZORPAY_KEY_ID` | Provider API key ID for creating payment QRs | Proposed |
+| `RAZORPAY_KEY_SECRET` | Server-side provider API credential | Proposed |
+| `RAZORPAY_WEBHOOK_SECRET` | Server-side signing secret for Razorpay webhook verification | Proposed |
 
-Review every file and the print settings, then check **I have previewed my files and accept responsibility.** The **Upload & Generate QR** button stays disabled until at least one supported, non-empty file is queued and the checkbox is checked. Changing files or settings clears the acknowledgement. The warning explains that students are responsible for their submitted files, range, copies, and payment, and incorrect uploads/payments are not refunded automatically.
+## Automated test verification
 
-After upload, the payment card shows the job code, the exact locked payable amount (for example, ₹2.00 or ₹2.01), and the generated payment QR.
-
-1. Tap **Download QR Image** to save `instant-xerox-pay.png`, or scan the displayed QR using another phone.
-2. Open **PhonePe, GPay, or BHIM**, choose **Scan QR**, then **Upload from Gallery**, and select the downloaded QR. The downloaded file's location depends on the browser and device; app labels may vary.
-3. Pay the **exact amount** shown on the payment card, including any paise offset. Keep the student page open while the attendant verifies the payment in `/admin` or MacroDroid forwards the receiving-phone credit alert.
-
-The page polls `GET /api/status/{job_id}` every two seconds and automatically reveals the four-digit release PIN and paid timestamp when the job becomes PAID. Downloading the QR or completing a payment in the UPI app alone does not unlock the job; backend verification must succeed.
-
-The download button and displayed QR both use `GET /api/qr/{job_id}`. The student screen no longer launches a browser `upi://pay` deep link. The backend still returns `upi_uri` in the upload response for API compatibility and QR generation.
-
-API clients can send repeated multipart `files` fields to `POST /api/upload`; the legacy single `file` field remains supported. If both are sent, the legacy file comes first, followed by the `files` sequence. Responses also include `file_count`, `merged_filename`, and `original_filenames`. Pillow is already included in `requirements.txt`.
-
-## Configuration
-
-| Variable | Purpose |
-| --- | --- |
-| `PUBLIC_BASE_URL` | Public HTTPS URL encoded in the kiosk's desk QR; the Windows launcher sets it automatically |
-| `WEBHOOK_SECRET` | MacroDroid `X-Secret` header; built-in demo default: `instant_xerox_2026` |
-| `ADMIN_PASS` | Admin `X-Admin-Pass` header; built-in demo default: `admin123` |
-| `UPI_VPA`, `UPI_NAME` | Initial receiving account settings; explicit startup values override saved settings |
-| `PRINTER_NAME` | Optional Linux CUPS destination |
-| `SUMATRA_PDF_PATH` | Optional Windows SumatraPDF executable path; the Windows launcher discovers it |
-| `PRINT_DRY_RUN` | Set to `1` to simulate spool submission |
-
-Set your own admin password and webhook secret before exposing a live installation. Configure a real merchant UPI ID and payee name in `/admin`; repository values such as `library@bank` and `COLLEGE_UPI@bank` are placeholders. Live UPI changes are saved in SQLite without restarting the server.
-
-Local databases, uploaded documents, virtual environments, `.env`, and logs are excluded by `.gitignore`. No real account or payment data is required to run the automated tests. The original hackathon build plan is historical planning material; implemented routes and supported payment modes are documented in [START_GUIDE.md](START_GUIDE.md).
-
-## Tests
+**32/32 passing.** The suite verifies ordered PDF and image merging, billing, payment state, PIN release, replay rejection, file deletion, and Windows/Linux command construction.
 
 ```sh
 .venv/bin/python -m unittest discover -s tests -v
 ```
-
-The 32 tests include all 29 V1 cases plus V2 coverage for ordered PDF merging, mixed PDF/image A4 conversion and billing, and invalid batch rejection. They use generated files, disposable storage, dry-run printing, and mocked OS commands.
